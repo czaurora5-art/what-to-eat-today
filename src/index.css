@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+:root {
+  font-family:
+    "Arial Rounded MT Bold",
+    "Hiragino Maru Gothic ProN",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #2d2357;
+  background:
+    radial-gradient(circle at 10% 2%, rgba(255, 228, 94, 0.92) 0, transparent 18%),
+    radial-gradient(circle at 94% 10%, rgba(126, 224, 181, 0.88) 0, transparent 16%),
+    radial-gradient(circle at 90% 82%, rgba(255, 93, 143, 0.72) 0, transparent 18%),
+    radial-gradient(circle at 12% 88%, rgba(122, 168, 255, 0.78) 0, transparent 16%),
+    linear-gradient(180deg, #fff8f0 0%, #ffeeda 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+button {
+  font: inherit;
+}
+
+.flat-panel {
+  position: relative;
+  border: 2px solid #2d2357;
+  box-shadow:
+    0 12px 0 0 rgba(45, 35, 87, 0.1),
+    0 22px 36px rgba(45, 35, 87, 0.12);
+}
+
+.grid-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(to right, rgba(45, 35, 87, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 35, 87, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 90%);
+  pointer-events: none;
+}
+
+.ambient {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(12px);
+  opacity: 0.72;
+  animation: ambient-float 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.ambient-a {
+  top: 48px;
+  left: -36px;
+  width: 128px;
+  height: 128px;
+  background: rgba(255, 228, 94, 0.68);
+}
+
+.ambient-b {
+  top: 300px;
+  right: -34px;
+  width: 124px;
+  height: 124px;
+  background: rgba(126, 224, 181, 0.58);
+  animation-delay: 1s;
+}
+
+.ambient-c {
+  bottom: 180px;
+  left: 10px;
+  width: 114px;
+  height: 114px;
+  background: rgba(255, 93, 143, 0.38);
+  animation-delay: 2s;
+}
+
+.ambient-d {
+  bottom: 50px;
+  right: 18px;
+  width: 88px;
+  height: 88px;
+  background: rgba(122, 168, 255, 0.42);
+  animation-delay: 3s;
+}
+
+.hero-chip {
+  box-shadow: 0 6px 0 0 #2d2357;
+  animation: chip-float 2.6s ease-in-out infinite;
+}
+
+.hero-chip-1 {
+  left: 8px;
+  top: 12px;
+}
+
+.hero-chip-2 {
+  right: 10px;
+  top: 18px;
+  animation-delay: 0.25s;
+}
+
+.hero-chip-3 {
+  left: 16px;
+  bottom: 14px;
+  animation-delay: 0.5s;
+}
+
+.hero-chip-4 {
+  right: 16px;
+  bottom: 12px;
+  animation-delay: 0.75s;
+}
+
+.pressable {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.pressable:hover {
+  transform: translateY(-2px);
+}
+
+.pressable:active {
+  transform: translateY(4px) scale(0.985);
+}
+
+.floating-chip {
+  animation: chip-float 2.8s ease-in-out infinite;
+}
+
+.emoji-bounce {
+  animation: emoji-bounce 0.55s ease-in-out infinite;
+}
+
+.result-pop {
+  animation: pop-up 0.24s ease-out;
+}
+
+.shuffling-card {
+  animation:
+    shuffle-card 0.48s linear infinite,
+    pulse-flat 0.9s ease-in-out infinite;
+}
+
+.shuffle-progress {
+  animation: progress-fill 1.6s linear forwards;
+}
+
+@keyframes pop-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes emoji-bounce {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  40% {
+    transform: scale(0.94) rotate(-4deg);
+  }
+
+  75% {
+    transform: scale(1.06) rotate(4deg);
+  }
+}
+
+@keyframes shuffle-card {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg) scale(1);
+  }
+
+  20% {
+    transform: translateX(-10px) rotate(-3deg) scale(0.99);
+  }
+
+  50% {
+    transform: translateY(-4px) scale(1.01);
+  }
+
+  80% {
+    transform: translateX(10px) rotate(3deg) scale(0.99);
+  }
+}
+
+@keyframes pulse-flat {
+  0%,
+  100% {
+    filter: saturate(1);
+  }
+
+  50% {
+    filter: saturate(1.08);
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes ambient-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
